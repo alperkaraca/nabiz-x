@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient background glow */
+    .ambient-bg {
+      background-image:
+        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(14, 165, 233, 0.14), transparent),
+        radial-gradient(ellipse 40% 30% at 85% 15%, rgba(139, 92, 246, 0.10), transparent);
+    }
+    html:not(.dark) .ambient-bg {
+      background-image:
+        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(14, 165, 233, 0.10), transparent),
+        radial-gradient(ellipse 40% 30% at 85% 15%, rgba(139, 92, 246, 0.08), transparent);
+    }
+
+    /* Animated glowing search container */
+    .search-glow-wrapper {
+      position: relative;
+      border-radius: 1.25rem;
+      padding: 2px;
+      background: linear-gradient(120deg, rgba(14, 165, 233, 0.55), rgba(139, 92, 246, 0.55), rgba(16, 185, 129, 0.45), rgba(14, 165, 233, 0.55));
+      background-size: 260% 260%;
+      animation: gradientShift 7s ease infinite;
+      box-shadow: 0 12px 40px -12px rgba(14, 165, 233, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .search-glow-wrapper:focus-within {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 48px -10px rgba(14, 165, 233, 0.38), 0 0 0 4px rgba(14, 165, 233, 0.12);
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Bento Card subtle hover */
+    .bento-card {
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    /* Pulse dot */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.35; }
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Heatmap cell transition */
+    .heat-cell {
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .heat-cell:hover {
+      transform: translateY(-2px) scale(1.06);
+      filter: brightness(1.15);
+    }
+
+    /* Subtle fade-in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease forwards;
+    }
